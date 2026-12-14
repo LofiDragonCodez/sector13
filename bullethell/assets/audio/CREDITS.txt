@@ -1,0 +1,65 @@
+External sound effects (CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/)
+
+heartbeat.ogg: "Heartbeat (single sound)" by Independent.nu, submitted by qubodup.
+Converted to Ogg Vorbis and shortened with a fade.
+https://opengameart.org/content/heartbeat-single-sound
+
+bug_01.ogg through bug_04.ogg, roar_01.ogg, scream_01.ogg and scream_02.ogg:
+"80 CC0 creature SFX" by rubberduck. Scream files were normalized.
+https://opengameart.org/content/80-cc0-creature-sfx
+
+death_insect.ogg: "Insect or alien scream" by qubodup, converted to Ogg
+and normalized.
+https://opengameart.org/content/insect-or-alien-scream
+
+impact_01.ogg and impact_02.ogg: meat impacts from "Impact" by Iwan
+"qubodup" Gabovitch, normalized.
+https://opengameart.org/content/impact
+
+creature_03.ogg, creature_05.ogg, creature_10.ogg, creature_12.ogg and
+creature_14.ogg: "Monster Sound Effects 2" by Ogrebane, converted to Ogg,
+high-pass filtered and normalized.
+https://opengameart.org/content/monster-sound-effects-2
+
+hiss_01.ogg, hiss_02.ogg and hiss_04.ogg: "Steam release sounds" by bart,
+converted to Ogg, high-pass filtered and normalized.
+https://opengameart.org/content/steam-release-sounds
+
+step_01.ogg through step_06.ogg: "Footsteps" by GboxMikeFozzy, normalized.
+https://opengameart.org/content/footsteps-0
+
+pistol.ogg: pistol gunshot sound by David Fluher from "Pistol, animations,
+sounds for GoDot" by MilitaryG, converted to Ogg, high-pass filtered and normalized.
+https://opengameart.org/content/pistol-animations-sounds-for-godot
+
+shotty.ogg: "Gunshot Sounds" by Tabasco, converted to Ogg Vorbis, filtered
+and normalized.
+https://opengameart.org/content/gunshot-sounds
+
+facility_ambience.ogg: "Ambient Horror Track 01" by Cleyton Kauffman.
+https://opengameart.org/content/ambient-horror-track-01
+
+swarm_violin.ogg: "Baroque 02 - Trills.wav" by Cunningar0807, recorded
+on violin. Excerpted from the high-quality preview, crossfaded and
+converted to Ogg Vorbis.
+https://freesound.org/people/Cunningar0807/sounds/401892/
+
+violin_unease_01.ogg, violin_unease_02.ogg, violin_attack.ogg and
+violin_boss.ogg: recorded violin samples from VS Chamber Orchestra:
+Community Edition, recorded by Sam Gossner and Simon Dalzell, sample
+cutting by Elan Hickler/Soundemote. Excerpted, faded and converted to
+Ogg Vorbis.
+https://github.com/sgossner/VSCO-2-CE
+
+hunter-class_lifeform.mp3: "Hunter-class Lifeform" by Vitalezzz.
+https://opengameart.org/content/hunter-class-lifeform
+
+dash.wav: excerpt of "Air whoosh" by pyranostudios, with fades.
+https://opengameart.org/content/air-whoosh
+
+blink.wav: "Teleport" by fins, submitted by diligentcircle.
+https://opengameart.org/content/teleport
+
+Some additional game effects are synthesized in game.js.
+
+player_death.wav and player_death_new.wav: supplied by the game's creator.

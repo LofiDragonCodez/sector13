@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090908">
+  <title>Sector 13 — Containment Breach</title>
+  <link rel="stylesheet" href="style.css?v=armory1">
+</head>
+<body>
+  <main class="game-frame">
+    <canvas id="game" aria-label="Top-down containment breach game"></canvas>
+    <div class="screen-grain"></div>
+    <div class="screen-vignette"></div>
+    <div class="hud hud-top">
+      <div class="hud-location">
+        <div class="hud-eyebrow">VEIL INITIATIVE <span>// FIELD FEED</span></div>
+        <div class="site-name"><span class="live-dot"></span><span id="siteName">SITE 09</span> <span id="siteDetail" class="site-detail">/ LOWER CONTAINMENT</span></div>
+        <div class="hud-metadata"><span>CAM 04 / REC</span><span id="audioStatus" aria-live="polite">AUDIO ONLINE</span></div>
+      </div>
+      <div class="hud-clock"><span>TIME IN BREACH</span><strong id="timer">00:00</strong><div class="hud-ticks" aria-hidden="true"></div></div>
+      <div class="hud-kills"><span>ENTITIES TERMINATED</span><strong id="kills">000</strong><div class="kill-caption">CONFIRMED / TOTAL</div></div>
+    </div>
+    <div id="bossPanel" class="boss-panel hidden" aria-label="Boss health">
+      <div class="boss-label"><span id="bossName">ANOMALY // THE VEILED</span><span id="bossHealth">100%</span></div>
+      <div class="boss-track"><div id="bossBar"></div></div>
+    </div>
+    <div id="bossAlert" class="boss-alert hidden">⚠ CONTAINMENT ENTITY DETECTED <small id="bossAlertDetail">THE VEILED HAS ENTERED THE SECTOR</small></div>
+    <div id="streak" class="streak hidden" aria-live="polite"></div>
+    <div class="hud hud-bottom">
+      <div class="vitals">
+        <svg class="ui-tendrils tendrils-left" viewBox="0 0 100 80" aria-hidden="true"><path d="M4 79 C5 51 24 55 18 30 S27 7 39 5 M13 57 C29 48 32 35 27 23 M20 37 C36 37 44 28 44 17 M25 50 C46 53 53 42 57 31"/><path class="tendril-highlight" d="M5 77 C7 52 24 55 19 31 S29 9 38 6 M25 50 C43 52 51 43 56 32"/></svg>
+        <div class="panel-heading"><span>AGENT / BIOMETRICS</span><strong id="healthCondition">STABLE</strong></div>
+        <div class="vitals-label"><span>INTEGRITY</span><span id="healthText">100</span><span class="muted">/ <span id="maxHealth">100</span></span></div>
+        <div class="bar health"><div id="healthBar"></div></div>
+        <div class="bar-scale" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+        <div class="armor-label"><span>ARMOR</span><strong><span id="armorText">40</span> / <span id="maxArmor">40</span></strong></div>
+        <div class="bar armor"><div id="armorBar"></div></div>
+        <div class="weapon-line"><span>WEAPON</span><strong id="weaponName">SERVICE PISTOL</strong></div>
+        <div class="ability-line"><span id="abilityName">REPULSOR [E]</span><strong id="abilityStatus">READY</strong></div>
+        <div class="dash-line"><span>MOBILITY SYSTEMS</span><strong id="dashStatus">DASH READY</strong></div>
+        <div class="mobility-line"><span>SPRINT <b>SHIFT</b></span><span id="blinkStatus">BLINK READY <b>Q</b></span></div>
+        <div class="bar stamina"><div id="staminaBar"></div></div>
+      </div>
+      <div class="progress">
+        <svg class="ui-tendrils tendrils-right" viewBox="0 0 100 80" aria-hidden="true"><path d="M4 79 C5 51 24 55 18 30 S27 7 39 5 M13 57 C29 48 32 35 27 23 M20 37 C36 37 44 28 44 17 M25 50 C46 53 53 42 57 31"/><path class="tendril-highlight" d="M5 77 C7 52 24 55 19 31 S29 9 38 6 M25 50 C43 52 51 43 56 32"/></svg>
+        <div class="panel-heading"><span>ADAPTATION / FIELD DATA</span><strong>ACTIVE</strong></div>
+        <div class="progress-label"><span>ADAPTATION <b id="level">01</b></span><span id="xpText">0 / 8 XP</span></div>
+        <div class="bar xp"><div id="xpBar"></div></div>
+        <div id="modifications" class="modifications"></div>
+      </div>
+    </div>
+
+    <div id="overlay" class="overlay">
+      <div id="startScreen" class="modal start-screen">
+        <div class="menu-content">
+          <div class="menu-classification"><span>✳</span> THE VEIL INITIATIVE <i>//</i> CLASSIFIED</div>
+          <div class="menu-incident">SITE 09 &nbsp; / &nbsp; CONTAINMENT FAILURE</div>
+          <h1>SECTOR <em>13</em><span>CONTAINMENT BREACH</span></h1>
+          <div class="menu-rule"></div>
+          <p>THEY ARE ALREADY INSIDE.<br>MAKE THEM REGRET IT.</p>
+          <div class="loadout">
+            <div class="loadout-label">SELECT YOUR WEAPON <span>// STANDARD ISSUE</span></div>
+            <div class="weapon-options" role="group" aria-label="Select your weapon">
+              <button type="button" class="weapon-option selected" data-weapon="pistol" aria-pressed="true"><b>01</b><strong>PISTOL</strong><small>BALANCED</small></button>
+              <button type="button" class="weapon-option" data-weapon="shotgun" aria-pressed="false"><b>02</b><strong>SHOTGUN</strong><small>WIDE SPREAD</small></button>
+              <button type="button" class="weapon-option" data-weapon="smg" aria-pressed="false"><b>03</b><strong>SMG</strong><small>RAPID FIRE</small></button>
+            </div>
+          </div>
+          <button id="startButton" class="primary-button"><span class="button-arrow">▶</span> ENTER THE BREACH</button>
+          <button id="dossierButton" class="dossier-link" type="button">WORLDS, AGENTS &amp; UPGRADES <span>→</span></button>
+          <button id="armoryButton" class="dossier-link" type="button">ARMOR &amp; EQUIPMENT <span>→</span></button>
+          <div id="selectedWorldLabel" class="selected-world">DEPLOYMENT / LOWER CONTAINMENT</div>
+          <div id="selectedAgentLabel" class="selected-world">AGENT / WARDEN</div>
+          <div id="progressWarning" class="progress-warning hidden" role="status"></div>
+          <div class="controls"><span><b>W A S D</b> MOVE</span><span><b>MOUSE</b> AIM / HOLD LEFT CLICK TO FIRE</span><span><b>SPACE</b> DASH</span><span><b>SHIFT</b> SPRINT</span><span title="Teleport in your movement direction, or toward your aim. Briefly invulnerable."><b>Q</b> TELEPORT</span><span><b>E</b> ABILITY</span><span><b>M</b> SOUND</span></div>
+        </div>
+      </div>
+      <div id="dossierScreen" class="modal dossier-screen hidden" role="dialog" aria-modal="true" aria-labelledby="dossierTitle">
+        <div class="dossier-header"><span>VEIL INITIATIVE / AGENT RECORD</span><span>RESTRICTED // SITE 09</span></div>
+        <div class="dossier-body">
+          <div class="dossier-heading">
+            <div><div class="dossier-kicker">OFF-DUTY / PERSISTENT PROGRESSION</div><h2 id="dossierTitle" tabindex="-1">FIELD <em>DOSSIER</em></h2></div>
+            <div class="dossier-balance"><span>RESEARCH CREDITS</span><strong id="creditBalance">0</strong></div>
+          </div>
+          <p class="dossier-intro">Earn 1 credit per 5 kills and 1 per 10 seconds survived. Rewards are recorded when a run ends.</p>
+          <div id="dossierWarning" class="progress-warning hidden" role="status"></div>
+          <div class="dossier-section-title"><span>01 / DEPLOYMENT ZONE</span><span id="careerKills">0 CAREER KILLS</span></div>
+          <div id="worldChoices" class="world-choices" role="group" aria-label="Select deployment world"></div>
+          <div class="dossier-section-title"><span>02 / FIELD AGENTS</span><span>ABILITY [E]</span></div>
+          <div id="agentChoices" class="world-choices" role="group" aria-label="Select field agent"></div>
+          <p class="dossier-intro">Armor absorbs damage before integrity. Field kits restore up to 30 integrity and 20 armor.</p>
+          <div class="dossier-section-title"><span>03 / PERMANENT AUGMENTATIONS</span><span>APPLIES TO EVERY RUN</span></div>
+          <div id="permanentChoices" class="permanent-choices"></div>
+          <button id="dossierBack" class="dossier-back" type="button">← RETURN TO LOADOUT</button>
+        </div>
+      </div>
+      <div id="armoryScreen" class="modal dossier-screen armory-screen hidden" role="dialog" aria-modal="true" aria-labelledby="armoryTitle">
+        <div class="dossier-header"><span>VEIL INITIATIVE / EQUIPMENT ARCHIVE</span><span>RESTRICTED // ARMORY</span></div>
+        <div class="dossier-body">
+          <div class="dossier-heading">
+            <div><div class="dossier-kicker">OFF-DUTY / RECOVERED EQUIPMENT</div><h2 id="armoryTitle" tabindex="-1">FIELD <em>ARMORY</em></h2></div>
+            <div class="dossier-balance"><span>RESEARCH CREDITS</span><strong id="armorCredits">0</strong></div>
+          </div>
+          <p class="dossier-intro">Collect gold armor caches from fallen enemies. Recovered pieces equip automatically for your next deployment. Upgrade them with research credits.</p>
+          <div id="armorWarning" class="progress-warning hidden" role="status"></div>
+          <div class="armory-layout">
+            <div class="armor-portrait" role="img" aria-label="Containment agent with helmet, chest, arm and leg armor slots">
+              <div class="portrait-label">AGENT / <span id="armorAgent">WARDEN</span></div>
+              <svg id="armorPortraitArt" viewBox="0 0 160 220" aria-hidden="true" shape-rendering="crispEdges">
+                <rect x="37" y="185" width="87" height="8" fill="#101b15"/>
+                <g fill="#28372d"><rect x="50" y="140" width="24" height="45"/><rect x="86" y="140" width="24" height="45"/><rect x="29" y="75" width="24" height="70"/><rect x="107" y="75" width="24" height="70"/><rect x="44" y="65" width="72" height="82"/><rect x="50" y="15" width="60" height="62"/></g>
+                <g id="portraitLegs" fill="#617866"><rect x="54" y="144" width="17" height="31"/><rect x="89" y="144" width="17" height="31"/><rect x="50" y="176" width="24" height="10"/><rect x="86" y="176" width="24" height="10"/></g>
+                <g id="portraitArms" fill="#728a75"><rect x="32" y="82" width="17" height="42"/><rect x="111" y="82" width="17" height="42"/><rect x="30" y="126" width="19" height="12"/><rect x="111" y="126" width="19" height="12"/></g>
+                <g id="portraitChest" fill="#6c8270"><rect x="49" y="72" width="62" height="62"/><rect x="55" y="135" width="50" height="9"/></g>
+                <rect x="56" y="84" width="48" height="40" fill="#354a3c"/><rect x="61" y="89" width="38" height="29" fill="#526b58"/><rect x="76" y="94" width="8" height="20" fill="#a3e8cc"/><rect x="70" y="100" width="20" height="8" fill="#a3e8cc"/>
+                <g id="portraitHead" fill="#879c88"><rect x="55" y="18" width="50" height="53"/><rect x="50" y="29" width="60" height="28"/></g>
+                <rect x="58" y="33" width="44" height="20" fill="#253b31"/><rect x="63" y="36" width="34" height="12" fill="#9dd8ba"/><rect x="72" y="19" width="16" height="5" fill="#c6d5bd"/>
+                <rect x="125" y="37" width="10" height="85" fill="#293b30"/><rect x="128" y="30" width="4" height="76" fill="#abc2ac"/>
+              </svg>
+              <div class="portrait-caption">EQUIPPED PLATES HIGHLIGHTED</div>
+            </div>
+            <div id="armorSlots" class="armor-slots" aria-label="Armor slots"></div>
+          </div>
+          <button id="armoryBack" class="dossier-back" type="button">← RETURN TO LOADOUT</button>
+        </div>
+      </div>
+      <div id="upgradeScreen" class="modal upgrade-screen hidden" role="dialog" aria-modal="true" aria-labelledby="upgradeTitle">
+        <div class="upgrade-topbar"><span>VEIL INITIATIVE / SITE 09</span><span>RESTRICTED // FIELD TERMINAL</span></div>
+        <div class="upgrade-layout">
+          <aside class="upgrade-rail" aria-hidden="true">
+            <div class="rail-header">BIOLOGICAL<br>RESPONSE UNIT</div>
+            <div class="rail-mark"><span>09</span><i></i><b>+</b></div>
+            <div class="rail-rule"></div>
+            <div class="rail-copy">SUBJECT STATUS<br><strong>ACTIVE</strong><br><br>PROTOCOL<br><strong>ADAPT / SURVIVE</strong></div>
+            <div class="rail-barcode"></div>
+            <div class="rail-copy">PROPERTY OF<br>THE VEIL INITIATIVE</div>
+          </aside>
+          <section class="upgrade-content">
+            <div id="upgradeKicker" class="modal-kicker"><span>●</span> EMERGENCY FIELD ADAPTATION</div>
+            <h2 id="upgradeTitle">FIELD <em>ADAPTATION</em></h2>
+            <div id="upgradeOverline" class="modal-overline">SELECT ONE AUTHORIZED MODIFICATION</div>
+            <p id="upgradeIntro">Select a modification to continue.</p>
+            <div class="choice-header"><span>AVAILABLE PROCEDURES</span><span>SELECT ONE / 03</span></div>
+            <div id="upgradeChoices" class="upgrade-choices"></div>
+          </section>
+        </div>
+        <div class="upgrade-footer"><span>BIOMETRIC LINK // ESTABLISHED</span><span>CONTAINMENT IS NOT GUARANTEED</span></div>
+      </div>
+      <div id="deathScreen" class="modal death-screen hidden">
+        <div class="modal-kicker"><span>●</span> SIGNAL LOST &nbsp; / &nbsp; INCIDENT REPORT CLOSED</div>
+        <div class="modal-overline">YOUR WATCH HAS ENDED</div>
+        <h2>CONTAINMENT <em>FAILED.</em></h2>
+        <p id="deathSummary"></p>
+        <p id="runRewards" class="run-rewards" aria-live="polite"></p>
+        <button id="restartButton" class="primary-button">REDEPLOY AGENT <span>→</span></button>
+        <button id="loadoutButton" class="secondary-button">CHANGE LOADOUT</button>
+        <div class="modal-foot">THE FACILITY REMEMBERS.</div>
+      </div>
+    </div>
+  </main>
+  <script src="game.js?v=armory2"></script>
+</body>
+</html>
